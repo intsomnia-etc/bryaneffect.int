@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <link rel="shortcut icon" href="silverwolficon.png" type="image/x-icon">
+    <title>bryaneffect.int · Projects</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
+    <link rel="stylesheet" href="./style.css?v=2">
+</head>
+
+<body class="bg-[var(--bg)] text-[var(--text-primary)] overflow-x-hidden flex justify-center items-center min-h-dvh w-full perspective-wrapper">
+
+    <!-- Background shader (Neuro Noise) -->
+    <canvas id="shader-bg" class="fixed inset-0 z-[-1] pointer-events-none w-full h-full block"></canvas>
+
+    <!-- ══════════════════════════════════════════════════════════
+         MAIN CARD
+    ═══════════════════════════════════════════════════════════ -->
+    <div id="main-content"
+        class="w-full max-w-[720px] mx-auto px-5 sm:px-8 py-6 sm:py-8 z-[5] rounded-xl shadow-lg bg-darkslide">
+
+        <!-- Top bar -->
+        <div class="flex justify-between mb-6 sm:mb-8 gap-2">
+            <a href="./index.html"
+                class="menu-btn inline-flex border border-[var(--border-medium)] px-3 py-1 items-center gap-2 hover:pl-7 text-xs font-mono cursor-pointer text-[var(--text-muted)] hover:text-[var(--link-hover)] hover:border-[var(--link-hover)]">
+                <span>BACK</span>
+            </a>
+
+            <button id="theme-toggle"
+                class="inline-flex shrink-0 items-center gap-2 text-xs font-mono cursor-pointer text-[var(--text-muted)] hover:text-[var(--text-secondary)]">
+                <span class="relative inline-block w-10 h-5 bg-[var(--border-medium)] rounded-full">
+                    <span id="theme-thumb"
+                        class="absolute top-0.5 left-0.5 w-4 h-4 bg-[var(--bg)] rounded-full transition-all duration-150"></span>
+                </span>
+                <span>dark / light</span>
+            </button>
+        </div>
+
+        <!-- Breadcrumb -->
+        <div class="text-xs uppercase tracking-widest text-[var(--text-muted)] mb-6 sm:mb-8 font-normal">
+            BRYANEFFECT.INT / PROJECTS
+        </div>
+
+        <!-- Heading -->
+        <div class="flex items-center gap-2 pb-3 flex-wrap">
+            <img src="silverwolficon.png" alt="bryaneffect.int Logo"
+                class="h-10 sm:h-12 invert transition-all duration-150 dark:invert-0 shrink-0">
+            <span class="text-3xl sm:text-4xl font-medium tracking-tight">projects</span>
+        </div>
+
+        <!-- Tagline -->
+        <div class="text-sm sm:text-base text-[var(--text-secondary)] mb-6 sm:mb-8 font-normal border-l-2 border-[var(--border-medium)] pl-4">
+            A directory of things I've built while I should've been sleeping.
+        </div>
+
+        <!-- ══════════════════════════════════════════════════════
+             PROJECT DIRECTORY — fanned solid cards
+        ═══════════════════════════════════════════════════════ -->
+        <div class="projects-page">
+            <div class="pglass-row" aria-label="Project card fan">
+
+                <a href="https://github.com/bryaneffect/startup-silverwolf-public.git" class="pglass-card" style="--r:-15;" data-text="Silverwolf OS v.1">
+                    <svg class="pglass-icon" viewBox="0 0 64 64">
+                        <path d="M6 16a4 4 0 0 1 4-4h13l5 6h26a4 4 0 0 1 4 4v26a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4V16z" />
+                    </svg>
+                </a>
+
+                <a href="https://github.com/bryaneffect/startup-silverwolf-v2.git" class="pglass-card" style="--r:0;" data-text="Silverwolf OS v.2">
+                    <svg class="pglass-icon" viewBox="0 0 64 64">
+                        <path d="M6 16a4 4 0 0 1 4-4h13l5 6h26a4 4 0 0 1 4 4v26a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4V16z" />
+                    </svg>
+                </a>
+
+                <a href="https://github.com/bryaneffect/YTMusic-Activity-App.git" class="pglass-card" style="--r:15;" data-text="YT Music Activity Discord">
+                    <svg class="pglass-icon" viewBox="0 0 64 64">
+                        <path d="M6 16a4 4 0 0 1 4-4h13l5 6h26a4 4 0 0 1 4 4v26a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4V16z" />
+                    </svg>
+                </a>
+
+            </div>
+
+            <div class="copy-terminal-heading text-3xl sm:text-4xl font-medium tracking-tight">Startup</div>
+
+            <div class="copy-terminal" aria-label="Copy project link">
+                <div class="copy-terminal-bar">
+                    <span class="copy-terminal-title">
+                        <span class="copy-terminal-prompt">&gt;_</span>
+                        Terminal
+                    </span>
+                    <button id="copy-link" class="copy-terminal-button" type="button" title="Copy project link" aria-label="Copy project link">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="8" y="8" width="11" height="11" rx="2"></rect>
+                            <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path>
+                        </svg>
+                    </button>
+                </div>
+                <div class="copy-terminal-body">
+                    <label for="project-link-select">PS &gt;</label>
+                    <select id="project-link-select" class="copy-terminal-select" aria-label="Choose a project link">
+                        <option value="https://startup-silverwolf-wallpaper-59yb.vercel.app/">https://startup-silverwolf-wallpaper-59yb.vercel.app/</option>
+                        <option value="https://startup-silverwolf-v2.vercel.app/">https://startup-silverwolf-v2.vercel.app/</option>
+                    </select>
+                    <span class="copy-terminal-cursor" aria-hidden="true"></span>
+                </div>
+                <div id="copy-status" class="copy-terminal-status" role="status" aria-live="polite"></div>
+            </div>
+            <p class="copy-terminal-note">Note: This is for display only; it does not need to be pasted into a real terminal.</p>
+        </div>
+
+        <!-- Footer -->
+        <div class="projects-footer mt-8 sm:mt-12 pt-4 sm:pt-6 flex flex-wrap justify-between items-baseline text-xs text-[var(--text-muted)] gap-y-2">
+            <div class="space-x-4">
+                <span>© bryaneffect.int</span>
+                <span>stay awake</span>
+            </div>
+            <div class="space-x-4">
+                <a href="https://github.com/bryaneffect" target="_blank" rel="noopener"
+                    class="text-[var(--link-color)] no-underline border-b border-[var(--border-light)] hover:text-[var(--link-hover)] hover:border-[var(--text-muted)]">github</a>
+            </div>
+        </div>
+    </div>
+
+    
+
+    <!-- ══════════════════════════════════════════════════════════
+         SCRIPTS
+    ═══════════════════════════════════════════════════════════ -->
+    <script src="./shader-bg.js"></script>
+    <script>
+        // Theme init
+        document.documentElement.classList.add('dark');
+        if (localStorage.getItem('theme') === 'light') {
+            document.documentElement.classList.remove('dark');
+        }
+
+        const thumb = document.getElementById('theme-thumb');
+        function updateThumb() {
+            if (thumb) {
+                thumb.style.transform = document.documentElement.classList.contains('dark')
+                    ? 'translateX(20px)'
+                    : 'translateX(0)';
+            }
+        }
+        updateThumb();
+
+        document.getElementById('theme-toggle').addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+            updateThumb();
+        });
+
+        const projectLinkSelect = document.getElementById('project-link-select');
+        const copyLinkButton = document.getElementById('copy-link');
+        const copyStatus = document.getElementById('copy-status');
+
+        copyLinkButton.addEventListener('click', async () => {
+            const link = projectLinkSelect.value;
+
+            try {
+                await navigator.clipboard.writeText(link);
+                copyStatus.textContent = 'copied';
+            } catch {
+                const fallback = document.createElement('textarea');
+                fallback.value = link;
+                fallback.style.position = 'fixed';
+                fallback.style.opacity = '0';
+                document.body.appendChild(fallback);
+                fallback.select();
+                document.execCommand('copy');
+                fallback.remove();
+                copyStatus.textContent = 'copied';
+            }
+
+            window.setTimeout(() => {
+                copyStatus.textContent = '';
+            }, 1600);
+        });
+    </script>
+</body>
+
+</html>

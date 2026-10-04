@@ -144,200 +144,210 @@
          MAIN CARD
     ═══════════════════════════════════════════════════════════ -->
     <div id="main-content"
-        class="w-full max-w-[720px] mx-auto px-5 sm:px-8 py-6 sm:py-8 z-[5] rounded-xl shadow-lg bg-darkslide">
+        class="bento w-full max-w-[720px] mx-auto px-5 sm:px-8 py-6 sm:py-8 z-[5] rounded-xl shadow-lg bg-darkslide">
 
-        <!-- Top bar -->
-        <div class="flex justify-between mb-6 sm:mb-8 gap-2">
-            <button onclick="toggleMenu();"
-                class="menu-btn inline-flex border border-[var(--border-medium)] px-3 py-1 items-center gap-2 hover:pl-7 text-xs font-mono cursor-pointer text-[var(--text-muted)] hover:text-[var(--link-hover)] hover:border-[var(--link-hover)]">
-                <span>MENU</span>
-            </button>
+        <!-- CARD 1 · header -->
+        <div class="bento-card bento-head">
+            <!-- Top bar -->
+            <div class="flex justify-between mb-6 sm:mb-8 gap-2">
+                <button onclick="toggleMenu();"
+                    class="menu-btn inline-flex border border-[var(--border-medium)] px-3 py-1 items-center gap-2 hover:pl-7 text-xs font-mono cursor-pointer text-[var(--text-muted)] hover:text-[var(--link-hover)] hover:border-[var(--link-hover)]">
+                    <span>MENU</span>
+                </button>
 
-            <button id="theme-toggle"
-                class="inline-flex shrink-0 items-center gap-2 text-xs font-mono cursor-pointer text-[var(--text-muted)] hover:text-[var(--text-secondary)]">
-                <span class="relative inline-block w-10 h-5 bg-[var(--border-medium)] rounded-full">
-                    <span id="theme-thumb"
-                        class="absolute top-0.5 left-0.5 w-4 h-4 bg-[var(--bg)] rounded-full transition-all duration-150"></span>
-                </span>
-                <span>dark / light</span>
-            </button>
+                <button id="theme-toggle"
+                    class="inline-flex shrink-0 items-center gap-2 text-xs font-mono cursor-pointer text-[var(--text-muted)] hover:text-[var(--text-secondary)]">
+                    <span class="relative inline-block w-10 h-5 bg-[var(--border-medium)] rounded-full">
+                        <span id="theme-thumb"
+                            class="absolute top-0.5 left-0.5 w-4 h-4 bg-[var(--bg)] rounded-full transition-all duration-150"></span>
+                    </span>
+                    <span>dark / light</span>
+                </button>
+            </div>
+
+            <!-- Breadcrumb -->
+            <div class="text-xs uppercase tracking-widest text-[var(--text-muted)] mb-6 sm:mb-8 font-normal">
+                BRYANEFFECT.INT / STAY AWAKE
+            </div>
+
+            <!-- Heading -->
+            <div class="flex items-center gap-2 pb-3 flex-wrap">
+                <img src="assets/profile/silverwolficon.png" alt="bryaneffect.int Logo"
+                    class="h-10 sm:h-12 invert transition-all duration-150 dark:invert-0 shrink-0">
+                <span class="text-3xl sm:text-4xl font-medium tracking-tight">bryaneffect.int</span>
+            </div>
+
+            <!-- Tagline -->
+            <div class="text-sm sm:text-base text-[var(--text-secondary)] mb-6 sm:mb-8 font-normal border-l-2 border-[var(--border-medium)] pl-4">
+                A systems disorder common among developers.
+            </div>
+
+            <!-- Quote block -->
+            <div class="font-mono text-justify text-xs sm:text-sm bg-[var(--code-bg)] p-4 my-6 sm:my-8 border-l-2 border-[var(--quote-border)] rounded text-[var(--text-primary)]">
+                Insomnia is a systemic disorder. You stay awake when you shouldn't.
+                You find yourself reviewing code unintentionally. You see round numbers everywhere.
+                The cause is unknown. There is no cure, and I am one of the afflicted. BryanEffect.
+            </div>
+
+
+            <!-- Project folder structure -->
+            <section class="project-structure" aria-labelledby="project-structure-heading">
+                <ul class="project-tree">
+                    <li>
+                        <details open>
+                            <summary class="project-tree-row">
+                                <span class="project-tree-caret" aria-hidden="true"></span>
+                                <span class="project-tree-folder">bryaneffect.int/</span>
+                            </summary>
+                            <ul class="project-tree-children">
+                                <li>
+                                    <details open>
+                                        <summary class="project-tree-row">
+                                            <span class="project-tree-caret" aria-hidden="true"></span>
+                                            <span class="project-tree-folder">assets/</span>
+                                        </summary>
+                                        <ul class="project-tree-children">
+                                            <li>
+                                                <details>
+                                                    <summary class="project-tree-row">
+                                                        <span class="project-tree-caret" aria-hidden="true"></span>
+                                                        <span class="project-tree-folder">amv/</span>
+                                                    </summary>
+                                                    <ul class="project-tree-children">
+                                                        <li class="project-tree-file">comingsoon.png</li>
+                                                        <li class="project-tree-file">herta-beautiful.mp4</li>
+                                                        <li class="project-tree-file">kanami-harvey.mp4</li>
+                                                    </ul>
+                                                </details>
+                                            </li>
+                                            <li>
+                                                <details>
+                                                    <summary class="project-tree-row">
+                                                        <span class="project-tree-caret" aria-hidden="true"></span>
+                                                        <span class="project-tree-folder">coding/</span>
+                                                    </summary>
+                                                    <ul class="project-tree-children">
+                                                        <li class="project-tree-file">outbreakdecks.mp4</li>
+                                                        <li class="project-tree-file">outbreakdecks.png</li>
+                                                        <li class="project-tree-file">silverwolfos1.mp4</li>
+                                                        <li class="project-tree-file">silverwolfos1.png</li>
+                                                        <li class="project-tree-file">silverwolfos2.mp4</li>
+                                                        <li class="project-tree-file">silverwolfos2.png</li>
+                                                        <li class="project-tree-file">ytmusicactivity.mp4</li>
+                                                        <li class="project-tree-file">ytmusicactivity.png</li>
+                                                    </ul>
+                                                </details>
+                                            </li>
+                                            <li>
+                                                <details>
+                                                    <summary class="project-tree-row">
+                                                        <span class="project-tree-caret" aria-hidden="true"></span>
+                                                        <span class="project-tree-folder">profile/</span>
+                                                    </summary>
+                                                    <ul class="project-tree-children">
+                                                        <li class="project-tree-file">silverwolf.gif</li>
+                                                        <li class="project-tree-file">silverwolficon.png</li>
+                                                    </ul>
+                                                </details>
+                                            </li>
+                                        </ul>
+                                    </details>
+                                </li>
+                                <li class="project-tree-file">index.html</li>
+                                <li class="project-tree-file">projects.html</li>
+                                <li class="project-tree-file">README.md</li>
+                                <li class="project-tree-file">shader-bg.js</li>
+                                <li class="project-tree-file">style.css</li>
+                            </ul>
+                        </details>
+                    </li>
+                </ul>
+            </section>
         </div>
 
-        <!-- Breadcrumb -->
-        <div class="text-xs uppercase tracking-widest text-[var(--text-muted)] mb-6 sm:mb-8 font-normal">
-            BRYANEFFECT.INT / STAY AWAKE
-        </div>
-
-        <!-- Heading -->
-        <div class="flex items-center gap-2 pb-3 flex-wrap">
-            <img src="assets/profile/silverwolficon.png" alt="bryaneffect.int Logo"
-                class="h-10 sm:h-12 invert transition-all duration-150 dark:invert-0 shrink-0">
-            <span class="text-3xl sm:text-4xl font-medium tracking-tight">bryaneffect.int</span>
-        </div>
-
-        <!-- Tagline -->
-        <div class="text-sm sm:text-base text-[var(--text-secondary)] mb-6 sm:mb-8 font-normal border-l-2 border-[var(--border-medium)] pl-4">
-            A systems disorder common among developers.
-        </div>
-
-        <!-- Quote block -->
-        <div class="font-mono text-justify text-xs sm:text-sm bg-[var(--code-bg)] p-4 my-6 sm:my-8 border-l-2 border-[var(--quote-border)] rounded text-[var(--text-primary)]">
-            Insomnia is a systemic disorder. You stay awake when you shouldn't.
-            You find yourself reviewing code unintentionally. You see round numbers everywhere.
-            The cause is unknown. There is no cure, and I am one of the afflicted. BryanEffect.
-        </div>
-
-        <!-- Profiles: BryanEffect (left) ⇄ Silverwolf (right) -->
-        <section id="profile-showcase" class="profile-showcase" data-side="left" aria-label="Profiles">
-            <div class="profile-inner">
-                <div class="profile-stage">
-                    <!-- Visual: round photo, status pill -->
-                    <div class="profile-visual">
-                        <div class="profile-float">
-                            <div class="profile-photo">
-                                <img id="profile-photo"
-                                    src="https://raw.githubusercontent.com/bryaneffect/silver-wolf/refs/heads/main/silverwolf.gif"
-                                    alt="BryanEffect" draggable="false">
+        <!-- CARD 2 · profile -->
+        <div class="bento-card bento-profile">
+            <!-- Profiles: BryanEffect (left) ⇄ Silverwolf (right) -->
+            <section id="profile-showcase" class="profile-showcase" data-side="left" aria-label="Profiles">
+                <div class="profile-inner">
+                    <div class="profile-stage">
+                        <!-- Visual: round photo, status pill -->
+                        <div class="profile-visual">
+                            <div class="profile-float">
+                                <div class="profile-photo">
+                                    <img id="profile-photo"
+                                        src="https://raw.githubusercontent.com/bryaneffect/silver-wolf/refs/heads/main/silverwolf.gif"
+                                        alt="BryanEffect" draggable="false">
+                                </div>
+                            </div>
+                            <div class="profile-status">
+                                <span class="profile-dot"></span>
+                                <span id="profile-status">active</span>
                             </div>
                         </div>
-                        <div class="profile-status">
-                            <span class="profile-dot"></span>
-                            <span id="profile-status">active</span>
+
+                        <!-- Details: name, tagline, bio, role, focus -->
+                        <div class="profile-details">
+                            <span class="profile-eyebrow profile-item" style="--i:0">Profile</span>
+                            <h2 id="profile-name" class="profile-name profile-item font-head" style="--i:1">BRYAN</h2>
+                            <span id="profile-tagline" class="profile-badge profile-item" style="--i:2">Editor &amp; Developer</span>
+                            <p id="profile-bio" class="profile-bio profile-item" style="--i:3">Hi, I'm Bryan—a designer, video editor, and aspiring programmer. My interest in programming stems from an entity named Silver Wolf, who has deeply influenced my mind and soul. Sometimes I can't sleep because that entity compels me to write code for this website. Is it painful? No—it's fun.</p>
+
+                            <div class="profile-facts profile-item" style="--i:4">
+                                <div class="profile-fact">
+                                    <div class="profile-fact-label">Role</div>
+                                    <div id="profile-role" class="profile-fact-value">editor / developer</div>
+                                </div>
+                                <div class="profile-fact">
+                                    <div class="profile-fact-label">Focus</div>
+                                    <div id="profile-focus" class="profile-fact-value">builds · edits · fixes</div>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Details: name, tagline, bio, role, focus -->
-                    <div class="profile-details">
-                        <span class="profile-eyebrow profile-item" style="--i:0">Profile</span>
-                        <h2 id="profile-name" class="profile-name profile-item font-head" style="--i:1">BRYAN</h2>
-                        <span id="profile-tagline" class="profile-badge profile-item" style="--i:2">Editor &amp; Developer</span>
-                        <p id="profile-bio" class="profile-bio profile-item" style="--i:3">Hi, I'm Bryan—a designer, video editor, and aspiring programmer. My interest in programming stems from an entity named Silver Wolf, who has deeply influenced my mind and soul. Sometimes I can't sleep because that entity compels me to write code for this website. Is it painful? No—it's fun.</p>
-
-                        <div class="profile-facts profile-item" style="--i:4">
-                            <div class="profile-fact">
-                                <div class="profile-fact-label">Role</div>
-                                <div id="profile-role" class="profile-fact-value">editor / developer</div>
-                            </div>
-                            <div class="profile-fact">
-                                <div class="profile-fact-label">Focus</div>
-                                <div id="profile-focus" class="profile-fact-value">builds · edits · fixes</div>
-                            </div>
+                    <!-- Switcher -->
+                    <div class="profile-switcher-wrap">
+                        <div class="profile-switcher" role="tablist" aria-label="Choose profile">
+                            <span class="profile-switcher-indicator" aria-hidden="true"></span>
+                            <button type="button" class="profile-switch-btn is-active" data-side="left" role="tab"
+                                aria-selected="true" onclick="setProfile('left');">Bryan</button>
+                            <button type="button" class="profile-switch-btn" data-side="right" role="tab"
+                                aria-selected="false" onclick="setProfile('right');">Silverwolf</button>
                         </div>
                     </div>
                 </div>
-
-                <!-- Switcher -->
-                <div class="profile-switcher-wrap">
-                    <div class="profile-switcher" role="tablist" aria-label="Choose profile">
-                        <span class="profile-switcher-indicator" aria-hidden="true"></span>
-                        <button type="button" class="profile-switch-btn is-active" data-side="left" role="tab"
-                            aria-selected="true" onclick="setProfile('left');">Bryan</button>
-                        <button type="button" class="profile-switch-btn" data-side="right" role="tab"
-                            aria-selected="false" onclick="setProfile('right');">Silverwolf</button>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Project folder structure -->
-        <section class="project-structure" aria-labelledby="project-structure-heading">
-            <ul class="project-tree">
-                <li>
-                    <details open>
-                        <summary class="project-tree-row">
-                            <span class="project-tree-caret" aria-hidden="true"></span>
-                            <span class="project-tree-folder">bryaneffect.int/</span>
-                        </summary>
-                        <ul class="project-tree-children">
-                            <li>
-                                <details open>
-                                    <summary class="project-tree-row">
-                                        <span class="project-tree-caret" aria-hidden="true"></span>
-                                        <span class="project-tree-folder">assets/</span>
-                                    </summary>
-                                    <ul class="project-tree-children">
-                                        <li>
-                                            <details>
-                                                <summary class="project-tree-row">
-                                                    <span class="project-tree-caret" aria-hidden="true"></span>
-                                                    <span class="project-tree-folder">amv/</span>
-                                                </summary>
-                                                <ul class="project-tree-children">
-                                                    <li class="project-tree-file">comingsoon.png</li>
-                                                    <li class="project-tree-file">herta-beautiful.mp4</li>
-                                                    <li class="project-tree-file">kanami-harvey.mp4</li>
-                                                </ul>
-                                            </details>
-                                        </li>
-                                        <li>
-                                            <details>
-                                                <summary class="project-tree-row">
-                                                    <span class="project-tree-caret" aria-hidden="true"></span>
-                                                    <span class="project-tree-folder">coding/</span>
-                                                </summary>
-                                                <ul class="project-tree-children">
-                                                    <li class="project-tree-file">outbreakdecks.mp4</li>
-                                                    <li class="project-tree-file">outbreakdecks.png</li>
-                                                    <li class="project-tree-file">silverwolfos1.mp4</li>
-                                                    <li class="project-tree-file">silverwolfos1.png</li>
-                                                    <li class="project-tree-file">silverwolfos2.mp4</li>
-                                                    <li class="project-tree-file">silverwolfos2.png</li>
-                                                    <li class="project-tree-file">ytmusicactivity.mp4</li>
-                                                    <li class="project-tree-file">ytmusicactivity.png</li>
-                                                </ul>
-                                            </details>
-                                        </li>
-                                        <li>
-                                            <details>
-                                                <summary class="project-tree-row">
-                                                    <span class="project-tree-caret" aria-hidden="true"></span>
-                                                    <span class="project-tree-folder">profile/</span>
-                                                </summary>
-                                                <ul class="project-tree-children">
-                                                    <li class="project-tree-file">silverwolf.gif</li>
-                                                    <li class="project-tree-file">silverwolficon.png</li>
-                                                </ul>
-                                            </details>
-                                        </li>
-                                    </ul>
-                                </details>
-                            </li>
-                            <li class="project-tree-file">index.html</li>
-                            <li class="project-tree-file">projects.html</li>
-                            <li class="project-tree-file">README.md</li>
-                            <li class="project-tree-file">shader-bg.js</li>
-                            <li class="project-tree-file">style.css</li>
-                        </ul>
-                    </details>
-                </li>
-            </ul>
-        </section>
-
-        <!-- Stats row -->
-        <div class="flex flex-wrap gap-4 sm:gap-8 my-5 sm:my-6 font-mono text-xs text-[var(--text-secondary)]">
-            <div class="flex-1 min-w-[80px]">
-                <div class="text-xs uppercase tracking-widest text-[var(--text-muted)] mb-1 font-normal">State</div>
-                <div class="text-[var(--text-primary)]">awake / operational</div>
-            </div>
-            <div class="flex-1 min-w-[80px]">
-                <div class="text-xs uppercase tracking-widest text-[var(--text-muted)] mb-1 font-normal">Focus</div>
-                <div class="text-[var(--text-primary)]">systems · integers · precision</div>
-            </div>
-            <div class="flex-1 min-w-[80px]">
-                <div class="text-xs uppercase tracking-widest text-[var(--text-muted)] mb-1 font-normal">Version</div>
-                <div class="text-[var(--text-primary)]">ver v9.9.9</div>
-            </div>
+            </section>
         </div>
 
-        <!-- Footer -->
-        <div class="mt-8 sm:mt-12 pt-4 sm:pt-6 flex flex-wrap justify-between items-baseline text-xs text-[var(--text-muted)] gap-y-2">
-            <div class="space-x-4">
-                <span>© bryaneffect.int</span>
-                <span>stay awake</span>
+        <!-- CARD 3 · project / stats / footer -->
+        <div class="bento-card bento-foot">
+            <!-- Stats row -->
+            <div class="flex flex-wrap gap-4 sm:gap-8 my-5 sm:my-6 font-mono text-xs text-[var(--text-secondary)]">
+                <div class="flex-1 min-w-[80px]">
+                    <div class="text-xs uppercase tracking-widest text-[var(--text-muted)] mb-1 font-normal">State</div>
+                    <div class="text-[var(--text-primary)]">awake / operational</div>
+                </div>
+                <div class="flex-1 min-w-[80px]">
+                    <div class="text-xs uppercase tracking-widest text-[var(--text-muted)] mb-1 font-normal">Focus</div>
+                    <div class="text-[var(--text-primary)]">systems · integers · precision</div>
+                </div>
+                <div class="flex-1 min-w-[80px]">
+                    <div class="text-xs uppercase tracking-widest text-[var(--text-muted)] mb-1 font-normal">Version</div>
+                    <div class="text-[var(--text-primary)]">ver v9.9.9</div>
+                </div>
             </div>
-            <div class="space-x-4">
-                <a href="https://github.com/intsomnia-etc" target="_blank" rel="noopener"
-                    class="text-[var(--link-color)] no-underline border-b border-[var(--border-light)] hover:text-[var(--link-hover)] hover:border-[var(--text-muted)]">part of intsomnia.arc</a>
+
+            <!-- Footer -->
+            <div class="mt-8 sm:mt-12 pt-4 sm:pt-6 flex flex-wrap justify-between items-baseline text-xs text-[var(--text-muted)] gap-y-2">
+                <div class="space-x-4">
+                    <span>© bryaneffect.int</span>
+                    <span>stay awake</span>
+                </div>
+                <div class="space-x-4">
+                    <a href="https://github.com/intsomnia-etc" target="_blank" rel="noopener"
+                        class="text-[var(--link-color)] no-underline border-b border-[var(--border-light)] hover:text-[var(--link-hover)] hover:border-[var(--text-muted)]">part of intsomnia.arc</a>
+                </div>
             </div>
         </div>
     </div>
@@ -388,12 +398,12 @@
             },
             right: {
                 name: 'SILVERWOLF',
-                tagline: 'Personality & Unknown Entity',
+                tagline: 'Unknown Entity',
                 image: 'assets/profile/silverwolf.gif',
                 alt: 'Silverwolf',
                 bio: "Silverwolf is a part of my programming soul. It is a mysterious entity that does not exist in the real world, yet it is ever-present in my heart and mind. Silverwolf has become like a second self, beginning to take hold of my very being. Does it hurt? No—it is exhilarating. Hehe!.",
-                role: 'personality / unknown entity',
-                focus: 'chaotic · loyal · mysterious',
+                role: 'unknown entity',
+                focus: 'chaotic · mysterious',
                 status: 'present / not real'
             }
         };

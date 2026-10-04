@@ -12,7 +12,7 @@
             darkMode: 'class',
         }
     </script>
-    <link rel="stylesheet" href="./style.css?v=2">
+    <link rel="stylesheet" href="./style.css?v=6">
 </head>
 
 <body class="bg-[var(--bg)] text-[var(--text-primary)] overflow-x-hidden flex justify-center items-center min-h-dvh w-full perspective-wrapper">
@@ -95,97 +95,6 @@
     </div>
 
     <!-- ══════════════════════════════════════════════════════════
-         SILVERWOLF CARD
-    ═══════════════════════════════════════════════════════════ -->
-    <div id="silverwolf-content"
-        class="absolute w-full sm:w-[560px] h-full max-h-[80%] sm:max-h-[65%] transition translate-y-[-100%] rotate-[-100deg] scale-[0.01] opacity-0 z-[10] max-w-[560px] mx-auto px-5 sm:px-6 py-5 sm:py-6 rounded-xl shadow-lg">
-
-        <div class="flex justify-between mb-6 sm:mb-8">
-            <button onclick="toggleSilverwolfCard();"
-                class="menu-btn w-auto inline-flex border border-[var(--border-medium)] px-3 py-1 hover:pl-7 items-center gap-2 text-xs font-mono cursor-pointer text-[var(--text-muted)] hover:text-[var(--link-hover)] hover:border-[var(--link-hover)]">
-                <span>BACK</span>
-            </button>
-        </div>
-
-        <div class="flex items-start gap-4 mb-5 sm:mb-6">
-            <img src="silverwolf.jpg" alt="Silverwolf"
-                class="w-20 h-20 sm:w-28 sm:h-28 rounded-xl border border-[var(--code-border)] object-cover shrink-0">
-            <div class="flex flex-col gap-1.5 sm:gap-2">
-                <span class="w-fit border border-[var(--border-medium)] px-2 py-0.5 rounded text-xs font-mono uppercase tracking-widest text-[var(--text-muted)]">Profile</span>
-                <span class="font-head text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-[var(--text-primary)]">SILVERWOLF</span>
-                <span class="w-fit bg-white text-black font-mono text-xs px-3 py-1 rounded-md">Personality &amp; Unknown Entity</span>
-            </div>
-        </div>
-
-        <p class="text-sm text-[var(--text-secondary)] leading-relaxed border-l-2 border-[var(--border-medium)] pl-4">
-            Silverwolf is a part of my programming soul. It is a mysterious entity that does not exist in the real world,
-            yet it is ever-present in my heart and mind. Silverwolf has become like a second self, beginning to take hold
-            of my very being. Does it hurt? No—it is exhilarating.
-        </p>
-
-        <div class="flex flex-wrap gap-4 sm:gap-8 my-5 sm:my-6 font-mono text-xs text-[var(--text-secondary)]">
-            <div class="flex-1 min-w-[80px]">
-                <div class="text-xs uppercase tracking-widest text-[var(--text-muted)] mb-1 font-normal">Status</div>
-                <div class="text-[var(--text-primary)]">present / not real</div>
-            </div>
-            <div class="flex-1 min-w-[80px]">
-                <div class="text-xs uppercase tracking-widest text-[var(--text-muted)] mb-1 font-normal">Trait</div>
-                <div class="text-[var(--text-primary)]">chaotic · loyal · mysterious</div>
-            </div>
-            <div class="flex-1 min-w-[80px]">
-                <div class="text-xs uppercase tracking-widest text-[var(--text-muted)] mb-1 font-normal">Origin</div>
-                <div class="text-[var(--text-primary)]">unknown</div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ══════════════════════════════════════════════════════════
-         BRYANNFX CARD
-    ═══════════════════════════════════════════════════════════ -->
-    <div id="bryannfx-content"
-        class="absolute w-full sm:w-[560px] h-full max-h-[80%] sm:max-h-[65%] transition translate-y-[-100%] rotate-[-100deg] scale-[0.01] opacity-0 z-[10] max-w-[560px] mx-auto px-5 sm:px-6 py-5 sm:py-6 rounded-xl shadow-lg">
-
-        <div class="flex justify-between mb-6 sm:mb-8">
-            <button onclick="toggleBryannfxCard();"
-                class="menu-btn w-auto inline-flex border border-[var(--border-medium)] px-3 py-1 hover:pl-7 items-center gap-2 text-xs font-mono cursor-pointer text-[var(--text-muted)] hover:text-[var(--link-hover)] hover:border-[var(--link-hover)]">
-                <span>BACK</span>
-            </button>
-        </div>
-
-        <div class="flex items-start gap-4 mb-5 sm:mb-6">
-            <img src="https://raw.githubusercontent.com/bryaneffect/silver-wolf/refs/heads/main/silverwolf.gif"
-                alt="BryannFX"
-                class="w-20 h-20 sm:w-28 sm:h-28 rounded-xl border border-[var(--code-border)] object-cover shrink-0">
-            <div class="flex flex-col gap-1.5 sm:gap-2">
-                <span class="w-fit border border-[var(--border-medium)] px-2 py-0.5 rounded text-xs font-mono uppercase tracking-widest text-[var(--text-muted)]">Profile</span>
-                <span class="font-head text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-[var(--text-primary)]">BRYANEFFECT</span>
-                <span class="w-fit bg-white text-black font-mono text-xs px-3 py-1 rounded-md">Editor &amp; Developer</span>
-            </div>
-        </div>
-
-        <p class="text-sm text-[var(--text-secondary)] leading-relaxed border-l-2 border-[var(--border-medium)] pl-4">
-            Hi, I'm Bryan—a designer, video editor, and aspiring programmer. My interest in programming stems from
-            an entity named Silver Wolf, who has deeply influenced my mind and soul. Sometimes I can't sleep because
-            that entity compels me to write code for this website. Is it painful? No—it's fun.
-        </p>
-
-        <div class="flex flex-wrap gap-4 sm:gap-8 my-5 sm:my-6 font-mono text-xs text-[var(--text-secondary)]">
-            <div class="flex-1 min-w-[80px]">
-                <div class="text-xs uppercase tracking-widest text-[var(--text-muted)] mb-1 font-normal">Role</div>
-                <div class="text-[var(--text-primary)]">editor / developer</div>
-            </div>
-            <div class="flex-1 min-w-[80px]">
-                <div class="text-xs uppercase tracking-widest text-[var(--text-muted)] mb-1 font-normal">Focus</div>
-                <div class="text-[var(--text-primary)]">builds · edits · fixes</div>
-            </div>
-            <div class="flex-1 min-w-[80px]">
-                <div class="text-xs uppercase tracking-widest text-[var(--text-muted)] mb-1 font-normal">Status</div>
-                <div class="text-[var(--text-primary)]">active</div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ══════════════════════════════════════════════════════════
          ABOUT ME CARD
     ═══════════════════════════════════════════════════════════ -->
     <div id="about-me-content"
@@ -261,7 +170,7 @@
 
         <!-- Heading -->
         <div class="flex items-center gap-2 pb-3 flex-wrap">
-            <img src="silverwolficon.png" alt="bryaneffect.int Logo"
+            <img src="assets/profile/silverwolficon.png" alt="bryaneffect.int Logo"
                 class="h-10 sm:h-12 invert transition-all duration-150 dark:invert-0 shrink-0">
             <span class="text-3xl sm:text-4xl font-medium tracking-tight">bryaneffect.int</span>
         </div>
@@ -278,36 +187,131 @@
             The cause is unknown. There is no cure, and I am one of the afflicted. BryanEffect.
         </div>
 
-        <!-- Tiles -->
-        <div class="tiles-row flex gap-4 sm:gap-5 flex-wrap my-8 sm:my-10">
-            <div class="flex-1 min-w-[200px]">
-                <button type="button" onclick="toggleBryannfxCard();"
-                    class="tile-3d-reverse w-full text-left font-mono text-xs bg-[var(--code-bg)] p-3 border border-[var(--code-border)] rounded text-[var(--text-primary)] hover:border-[var(--link-hover)] cursor-pointer">
-                    <div class="flex gap-2 items-center">
-                        <img src="https://raw.githubusercontent.com/bryaneffect/silver-wolf/refs/heads/main/silverwolf.gif"
-                            alt="BryannFX"
-                            class="w-14 h-14 shrink-0 rounded-xl border border-[var(--code-border)] object-cover">
-                        <div class="flex flex-col justify-center gap-1.5 sm:gap-2">
-                            <span class="text-sm font-normal tracking-wider text-[var(--text-primary)]">BryanEffect</span>
-                            <p class="text-xs text-[var(--text-secondary)] leading-relaxed">Editor &amp; Developer.</p>
+        <!-- Profiles: BryanEffect (left) ⇄ Silverwolf (right) -->
+        <section id="profile-showcase" class="profile-showcase" data-side="left" aria-label="Profiles">
+            <div class="profile-inner">
+                <div class="profile-stage">
+                    <!-- Visual: round photo, status pill -->
+                    <div class="profile-visual">
+                        <div class="profile-float">
+                            <div class="profile-photo">
+                                <img id="profile-photo"
+                                    src="https://raw.githubusercontent.com/bryaneffect/silver-wolf/refs/heads/main/silverwolf.gif"
+                                    alt="BryanEffect" draggable="false">
+                            </div>
+                        </div>
+                        <div class="profile-status">
+                            <span class="profile-dot"></span>
+                            <span id="profile-status">active</span>
                         </div>
                     </div>
-                </button>
-            </div>
-            <div class="flex-1 min-w-[200px]">
-                <button type="button" onclick="toggleSilverwolfCard();"
-                    class="tile-3d w-full text-left font-mono text-xs bg-[var(--code-bg)] p-3 border border-[var(--code-border)] rounded text-[var(--text-primary)] hover:border-[var(--link-hover)] cursor-pointer">
-                    <div class="flex gap-2 items-center">
-                        <img src="silverwolf.jpg" alt="Silverwolf"
-                            class="w-14 h-14 shrink-0 rounded-xl border border-[var(--code-border)] object-cover">
-                        <div class="flex flex-col justify-center gap-1.5 sm:gap-2">
-                            <span class="text-sm font-normal tracking-wider text-[var(--text-primary)]">Silverwolf</span>
-                            <p class="text-xs text-[var(--text-secondary)] leading-relaxed">Personality &amp; Unknown Entity.</p>
+
+                    <!-- Details: name, tagline, bio, role, focus -->
+                    <div class="profile-details">
+                        <span class="profile-eyebrow profile-item" style="--i:0">Profile</span>
+                        <h2 id="profile-name" class="profile-name profile-item font-head" style="--i:1">BRYAN</h2>
+                        <span id="profile-tagline" class="profile-badge profile-item" style="--i:2">Editor &amp; Developer</span>
+                        <p id="profile-bio" class="profile-bio profile-item" style="--i:3">Hi, I'm Bryan—a designer, video editor, and aspiring programmer. My interest in programming stems from an entity named Silver Wolf, who has deeply influenced my mind and soul. Sometimes I can't sleep because that entity compels me to write code for this website. Is it painful? No—it's fun.</p>
+
+                        <div class="profile-facts profile-item" style="--i:4">
+                            <div class="profile-fact">
+                                <div class="profile-fact-label">Role</div>
+                                <div id="profile-role" class="profile-fact-value">editor / developer</div>
+                            </div>
+                            <div class="profile-fact">
+                                <div class="profile-fact-label">Focus</div>
+                                <div id="profile-focus" class="profile-fact-value">builds · edits · fixes</div>
+                            </div>
                         </div>
                     </div>
-                </button>
+                </div>
+
+                <!-- Switcher -->
+                <div class="profile-switcher-wrap">
+                    <div class="profile-switcher" role="tablist" aria-label="Choose profile">
+                        <span class="profile-switcher-indicator" aria-hidden="true"></span>
+                        <button type="button" class="profile-switch-btn is-active" data-side="left" role="tab"
+                            aria-selected="true" onclick="setProfile('left');">Bryan</button>
+                        <button type="button" class="profile-switch-btn" data-side="right" role="tab"
+                            aria-selected="false" onclick="setProfile('right');">Silverwolf</button>
+                    </div>
+                </div>
             </div>
-        </div>
+        </section>
+
+        <!-- Project folder structure -->
+        <section class="project-structure" aria-labelledby="project-structure-heading">
+            <ul class="project-tree">
+                <li>
+                    <details open>
+                        <summary class="project-tree-row">
+                            <span class="project-tree-caret" aria-hidden="true"></span>
+                            <span class="project-tree-folder">bryaneffect.int/</span>
+                        </summary>
+                        <ul class="project-tree-children">
+                            <li>
+                                <details open>
+                                    <summary class="project-tree-row">
+                                        <span class="project-tree-caret" aria-hidden="true"></span>
+                                        <span class="project-tree-folder">assets/</span>
+                                    </summary>
+                                    <ul class="project-tree-children">
+                                        <li>
+                                            <details>
+                                                <summary class="project-tree-row">
+                                                    <span class="project-tree-caret" aria-hidden="true"></span>
+                                                    <span class="project-tree-folder">amv/</span>
+                                                </summary>
+                                                <ul class="project-tree-children">
+                                                    <li class="project-tree-file">comingsoon.png</li>
+                                                    <li class="project-tree-file">herta-beautiful.mp4</li>
+                                                    <li class="project-tree-file">kanami-harvey.mp4</li>
+                                                </ul>
+                                            </details>
+                                        </li>
+                                        <li>
+                                            <details>
+                                                <summary class="project-tree-row">
+                                                    <span class="project-tree-caret" aria-hidden="true"></span>
+                                                    <span class="project-tree-folder">coding/</span>
+                                                </summary>
+                                                <ul class="project-tree-children">
+                                                    <li class="project-tree-file">outbreakdecks.mp4</li>
+                                                    <li class="project-tree-file">outbreakdecks.png</li>
+                                                    <li class="project-tree-file">silverwolfos1.mp4</li>
+                                                    <li class="project-tree-file">silverwolfos1.png</li>
+                                                    <li class="project-tree-file">silverwolfos2.mp4</li>
+                                                    <li class="project-tree-file">silverwolfos2.png</li>
+                                                    <li class="project-tree-file">ytmusicactivity.mp4</li>
+                                                    <li class="project-tree-file">ytmusicactivity.png</li>
+                                                </ul>
+                                            </details>
+                                        </li>
+                                        <li>
+                                            <details>
+                                                <summary class="project-tree-row">
+                                                    <span class="project-tree-caret" aria-hidden="true"></span>
+                                                    <span class="project-tree-folder">profile/</span>
+                                                </summary>
+                                                <ul class="project-tree-children">
+                                                    <li class="project-tree-file">silverwolf.gif</li>
+                                                    <li class="project-tree-file">silverwolficon.png</li>
+                                                </ul>
+                                            </details>
+                                        </li>
+                                    </ul>
+                                </details>
+                            </li>
+                            <li class="project-tree-file">index.html</li>
+                            <li class="project-tree-file">projects.html</li>
+                            <li class="project-tree-file">README.md</li>
+                            <li class="project-tree-file">shader-bg.js</li>
+                            <li class="project-tree-file">style.css</li>
+                        </ul>
+                    </details>
+                </li>
+            </ul>
+        </section>
 
         <!-- Stats row -->
         <div class="flex flex-wrap gap-4 sm:gap-8 my-5 sm:my-6 font-mono text-xs text-[var(--text-secondary)]">
@@ -370,13 +374,81 @@
             document.getElementById('second-content').classList.toggle('show-menu');
         }
 
-        function toggleSilverwolfCard() {
-            document.getElementById('silverwolf-content').classList.toggle('show-menu');
+        // ── Profile showcase: BryanEffect (left) ⇄ Silverwolf (right) ──
+        const PROFILES = {
+            left: {
+                name: 'BRYAN',
+                tagline: 'Editor & Developer',
+                image: 'https://raw.githubusercontent.com/bryaneffect/silver-wolf/refs/heads/main/silverwolf.gif',
+                alt: 'BryanEffect',
+                bio: "Hi, I'm Bryan—a designer, video editor, and aspiring programmer. My interest in programming stems from an entity named Silver Wolf, who has deeply influenced my mind and soul. Sometimes I can't sleep because that entity compels me to write code for this website. Is it painful? No—it's fun.",
+                role: 'editor / developer',
+                focus: 'builds · edits · fixes',
+                status: 'active'
+            },
+            right: {
+                name: 'SILVERWOLF',
+                tagline: 'Personality & Unknown Entity',
+                image: 'assets/profile/silverwolf.gif',
+                alt: 'Silverwolf',
+                bio: "Silverwolf is a part of my programming soul. It is a mysterious entity that does not exist in the real world, yet it is ever-present in my heart and mind. Silverwolf has become like a second self, beginning to take hold of my very being. Does it hurt? No—it is exhilarating. Hehe!.",
+                role: 'personality / unknown entity',
+                focus: 'chaotic · loyal · mysterious',
+                status: 'present / not real'
+            }
+        };
+
+        const profilePanel = document.getElementById('profile-showcase');
+        const profileEls = {
+            photo: document.getElementById('profile-photo'),
+            name: document.getElementById('profile-name'),
+            tagline: document.getElementById('profile-tagline'),
+            bio: document.getElementById('profile-bio'),
+            role: document.getElementById('profile-role'),
+            focus: document.getElementById('profile-focus'),
+            status: document.getElementById('profile-status')
+        };
+        const profileButtons = profilePanel.querySelectorAll('.profile-switch-btn');
+        let profileSide = 'left';
+
+        // warm the cache so switching doesn't flash an empty circle
+        Object.values(PROFILES).forEach(p => { new Image().src = p.image; });
+
+        function applyProfile(side) {
+            const p = PROFILES[side];
+            if (!p) return;
+            profileSide = side;
+            profilePanel.dataset.side = side;
+            profileEls.photo.src = p.image;
+            profileEls.photo.alt = p.alt;
+            profileEls.name.textContent = p.name;
+            profileEls.tagline.textContent = p.tagline;
+            profileEls.bio.textContent = p.bio;
+            profileEls.role.textContent = p.role;
+            profileEls.focus.textContent = p.focus;
+            profileEls.status.textContent = p.status;
+            profileButtons.forEach(btn => {
+                const on = btn.dataset.side === side;
+                btn.classList.toggle('is-active', on);
+                btn.setAttribute('aria-selected', on ? 'true' : 'false');
+            });
+            // replay the entrance animation
+            profilePanel.classList.remove('profile-animate');
+            void profilePanel.offsetWidth;
+            profilePanel.classList.add('profile-animate');
         }
 
-        function toggleBryannfxCard() {
-            document.getElementById('bryannfx-content').classList.toggle('show-menu');
+        function setProfile(side) {
+            if (side !== profileSide) applyProfile(side);
         }
+
+        // arrow keys switch profile while the switcher has focus
+        profilePanel.querySelector('.profile-switcher').addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') { setProfile('left'); profileButtons[0].focus(); }
+            else if (e.key === 'ArrowRight') { setProfile('right'); profileButtons[1].focus(); }
+        });
+
+        applyProfile('left');
 
         function toggleAboutMeCard() {
             document.getElementById('about-me-content').classList.toggle('show-menu');
@@ -387,7 +459,7 @@
         }
 
         // Scroll lock: prevent body scroll when a panel is open
-        const panels = ['second-content', 'silverwolf-content', 'bryannfx-content', 'about-me-content'];
+        const panels = ['second-content', 'about-me-content'];
         function checkBodyScroll() {
             const anyOpen = panels.some(id => document.getElementById(id).classList.contains('show-menu'));
             document.body.style.overflow = anyOpen ? 'hidden' : '';

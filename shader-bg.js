@@ -264,9 +264,7 @@ void main() {
 }
 `;
 
-  // Two colour recipes: one for dark mode (deep purple -> pink -> warm
-  // yellow, matches the original design) and a softer one for light mode
-  // built from this site's light theme (--bg: #f6f0ff, purple/pink accents).
+  // Keep the original dark/light recipes for pages that still use that theme.
   const PALETTES = {
     dark: [
       [0.027450980392156862, 0.011764705882352941, 0.050980392156862744],
@@ -287,6 +285,26 @@ void main() {
       [1, 0.902, 0.706],
       [1, 0.902, 0.706],
       [1, 0.902, 0.706],
+    ],
+    red: [
+      [0.094, 0.008, 0.016],
+      [0.35, 0.012, 0.035],
+      [0.85, 0.07, 0.12],
+      [1, 0.35, 0.38],
+      [1, 0.35, 0.38],
+      [1, 0.35, 0.38],
+      [1, 0.35, 0.38],
+      [1, 0.35, 0.38],
+    ],
+    blue: [
+      [0.012, 0.035, 0.09],
+      [0.025, 0.16, 0.45],
+      [0.05, 0.4, 0.9],
+      [0.35, 0.75, 1],
+      [0.35, 0.75, 1],
+      [0.35, 0.75, 1],
+      [0.35, 0.75, 1],
+      [0.35, 0.75, 1],
     ],
   };
 
@@ -359,24 +377,40 @@ void main() {
       space: gl.getUniformLocation(program, "u_space"),
       cursor: gl.getUniformLocation(program, "u_cursor"),
     };
-    function applyPalette(isDark) {
-      const palette = isDark ? PALETTES.dark : PALETTES.light;
-      gl.uniform3fv(uni.colors, new Float32Array(palette.flat()));
+    function currentPalette() {
+      const isBlue = document.documentElement.classList.contains("dark");
+      if (document.body.classList.contains("code-theme")) {
+        return isBlue ? PALETTES.blue : PALETTES.red;
+      }
+      return isBlue ? PALETTES.dark : PALETTES.light;
+    }
+    const paletteTransitionMs = 450;
+    let paletteFrom = currentPalette();
+    let paletteTo = paletteFrom;
+    let paletteTransitionStart = null;
+    function paletteProgress(now) {
+      return paletteTransitionStart === null
+        ? 1
+        : Math.min((now - paletteTransitionStart) / paletteTransitionMs, 1);
+    }
+    function blendPalette(progress) {
+      const eased = progress * progress * (3 - 2 * progress);
+      return paletteFrom.map((color, i) =>
+        color.map((channel, j) => channel + (paletteTo[i][j] - channel) * eased)
+      );
+    }
+    function applyPalette() {
+      const now = performance.now();
+      paletteFrom = blendPalette(paletteProgress(now));
+      paletteTo = currentPalette();
+      paletteTransitionStart = now;
       if (typeof requestRender === "function") requestRender();
     }
     // Set the initial palette without requesting a frame yet — the render
     // loop variables (raf, visible, inView, disposed) are declared further
     // down and aren't ready until requestRender() is first called at the
     // bottom of this function.
-    gl.uniform3fv(
-      uni.colors,
-      new Float32Array(
-        (document.documentElement.classList.contains("dark")
-          ? PALETTES.dark
-          : PALETTES.light
-        ).flat()
-      )
-    );
+    gl.uniform3fv(uni.colors, new Float32Array(paletteFrom.flat()));
 
     gl.uniform4f(uni.shape, UNIFORMS.scale, UNIFORMS.intensity, UNIFORMS.paramA, UNIFORMS.warp);
     gl.uniform4f(uni.surface, UNIFORMS.detail, UNIFORMS.contrast, UNIFORMS.brightness, UNIFORMS.saturation);
@@ -505,6 +539,14 @@ void main() {
       gl.uniform4f(uni.scene, width, height, ((now - start) / 1000) * UNIFORMS.timeScale, UNIFORMS.colorCount);
       gl.uniform4f(uni.space, UNIFORMS.offsetX, UNIFORMS.offsetY, mouseX, mouseY);
       gl.uniform4f(uni.cursor, UNIFORMS.cursorEnabled ? cursorPresence : 0, UNIFORMS.cursorEffect, UNIFORMS.cursorStrength, UNIFORMS.cursorRadius);
+      if (paletteTransitionStart !== null) {
+        const progress = paletteProgress(now);
+        gl.uniform3fv(uni.colors, new Float32Array(blendPalette(progress).flat()));
+        if (progress >= 1) {
+          paletteFrom = paletteTo;
+          paletteTransitionStart = null;
+        }
+      }
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       const pointerSettling =
         Math.abs(targetX - mouseX) > 0.001 ||
@@ -514,7 +556,7 @@ void main() {
       else lastNow = null;
     }
     const themeObserver = new MutationObserver(() => {
-      applyPalette(document.documentElement.classList.contains("dark"));
+      applyPalette();
     });
     themeObserver.observe(document.documentElement, {
       attributes: true,

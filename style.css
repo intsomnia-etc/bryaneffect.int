@@ -73,6 +73,71 @@ html:not(.dark) {
     color-scheme: light;
 }
 
+body.code-theme {
+    color-scheme: dark;
+    --bg: #18070a;
+    --text-primary: #fcebed;
+    --text-secondary: #e1a3ad;
+    --text-muted: #b87882;
+    --border-light: #3b141c;
+    --border-medium: #67232e;
+    --code-bg: #260d12;
+    --code-border: #4d1c26;
+    --quote-border: #e5485d;
+    --hr-color: #3b141c;
+    --link-color: #ff7085;
+    --link-hover: #ffb1bd;
+    --pattern-fg: color-mix(in oklab, var(--text-primary) 10%, transparent);
+    --folder-top: #f9dbe0;
+    --folder-mid: #e45b6c;
+    --folder-side: #8f2335;
+    --folder-shadow: rgba(120, 12, 30, 0.4);
+    --folder-gloss: rgba(255, 255, 255, 0.45);
+    --card-bg: #3a1019;
+    --card-surface: #240b11;
+    --card-border: #742632;
+    --card-shadow: rgba(120, 12, 30, 0.4);
+    --terminal-bg: #18070a;
+    --terminal-header: #240b11;
+    --terminal-text: #fcebed;
+    --terminal-border: #67232e;
+    --terminal-accent: #ff7085;
+    --terminal-success: #77dca2;
+    --terminal-shadow: rgba(0, 0, 0, 0.3);
+}
+
+html.dark body.code-theme {
+    --bg: #07121e;
+    --text-primary: #e8f3ff;
+    --text-secondary: #a6c5e5;
+    --text-muted: #748da9;
+    --border-light: #152b42;
+    --border-medium: #26496b;
+    --code-bg: #0c1d30;
+    --code-border: #1b3857;
+    --quote-border: #398dd2;
+    --hr-color: #152b42;
+    --link-color: #64b5ff;
+    --link-hover: #a6d6ff;
+    --pattern-fg: color-mix(in oklab, var(--text-primary) 10%, transparent);
+    --folder-top: #d7edff;
+    --folder-mid: #468fca;
+    --folder-side: #1e527e;
+    --folder-shadow: rgba(5, 35, 65, 0.5);
+    --folder-gloss: rgba(255, 255, 255, 0.45);
+    --card-bg: #10243a;
+    --card-surface: #0a1929;
+    --card-border: #26496b;
+    --card-shadow: rgba(0, 0, 0, 0.4);
+    --terminal-bg: #07121e;
+    --terminal-header: #0a1929;
+    --terminal-text: #e8f3ff;
+    --terminal-border: #26496b;
+    --terminal-accent: #64b5ff;
+    --terminal-success: #77dca2;
+    --terminal-shadow: rgba(0, 0, 0, 0.3);
+}
+
 body,
 body * {
     transition-property:
@@ -81,22 +146,61 @@ body * {
     transition-duration: 150ms;
 }
 
-/* ─── MAIN CARD ──────────────────────────────────────────────── */
+body.code-theme.theme-transitioning,
+body.code-theme.theme-transitioning * {
+    transition-duration: 450ms;
+    transition-timing-function: ease-in-out;
+}
+
+#main-content > :not(.projects-page),
+.projects-page > * {
+    animation: fadeUpEntry 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+#main-content > :nth-child(1) { animation-delay: 0ms; }
+#main-content > :nth-child(2) { animation-delay: 90ms; }
+#main-content > :nth-child(3) { animation-delay: 180ms; }
+#main-content > :nth-child(4) { animation-delay: 270ms; }
+#main-content > :nth-child(5):not(.projects-page),
+.projects-page > :nth-child(1) { animation-delay: 360ms; }
+.projects-page > :nth-child(2) { animation-delay: 450ms; }
+.projects-page > :nth-child(3) { animation-delay: 540ms; }
+.projects-page > :nth-child(4) { animation-delay: 630ms; }
+.projects-page > :nth-child(5) { animation-delay: 720ms; }
+#main-content > :nth-child(6):not(.projects-footer) { animation-delay: 450ms; }
+#main-content > :nth-child(7) { animation-delay: 540ms; }
+#main-content > :nth-child(8) { animation-delay: 630ms; }
+#main-content > .projects-footer { animation-delay: 810ms; }
+
+@keyframes fadeUpEntry {
+    from {
+        opacity: 0;
+        transform: translateY(1rem);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
 .bg-darkslide {
     background: color-mix(in oklab, var(--bg) 25%, transparent);
     backdrop-filter: blur(1px);
     -webkit-backdrop-filter: blur(1px);
 }
 
-/* ─── PERSPECTIVE ────────────────────────────────────────────── */
+
 .perspective-wrapper {
     perspective: 1200px;
     perspective-origin: 50% 50%;
 }
 
-/* ─── OVERLAY PANELS (menu / cards) ─────────────────────────── */
+
 #second-content,
-#about-me-content {
+#about-me-content,
+#silverwolf-content,
+#bryannfx-content {
     transform-style: preserve-3d;
     transition-duration: 0.8s;
     transition-property: transform, opacity;
@@ -113,13 +217,17 @@ body * {
 }
 
 #second-content.show-menu,
-#about-me-content.show-menu {
+#about-me-content.show-menu,
+#silverwolf-content.show-menu,
+#bryannfx-content.show-menu {
     transform: translateY(3%) scale(1) rotate(-355deg) rotateY(20deg) translateZ(40px);
     opacity: 1;
 }
 
 #second-content.show-menu::before,
-#about-me-content.show-menu::before {
+#about-me-content.show-menu::before,
+#silverwolf-content.show-menu::before,
+#bryannfx-content.show-menu::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -133,15 +241,19 @@ body * {
     transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-/* ─── MOBILE OVERRIDES FOR PANELS ───────────────────────────── */
+
 @media (max-width: 639px) {
     #second-content.show-menu,
-    #about-me-content.show-menu {
+    #about-me-content.show-menu,
+    #silverwolf-content.show-menu,
+    #bryannfx-content.show-menu {
         transform: translateY(0%) scale(1) rotate(0deg) rotateY(0deg) translateZ(0px);
     }
 
     #second-content,
-    #about-me-content {
+    #about-me-content,
+    #silverwolf-content,
+    #bryannfx-content {
         max-height: 100dvh !important;
         height: 100dvh !important;
         width: 100% !important;
@@ -169,7 +281,7 @@ body * {
     }
 }
 
-/* ─── MENU BUTTON ────────────────────────────────────────────── */
+
 .menu-btn {
     transition: all 0.3s ease;
     width: auto;
@@ -181,7 +293,7 @@ body * {
     text-align: center;
 }
 
-/* ─── NAV OPTION HOVER EFFECT ────────────────────────────────── */
+
 .menu-btn-option span {
     cursor: pointer;
     display: inline-block;
@@ -206,7 +318,7 @@ body * {
     transform: rotate(90deg);
 }
 
-/* ─── GLASS ──────────────────────────────────────────────────── */
+
 .glass {
     border-radius: 16px;
     box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
@@ -215,7 +327,7 @@ body * {
     border: 1px solid rgba(255, 255, 255, 0.29);
 }
 
-/* ─── TRACK (footer marquee) ─────────────────────────────────── */
+
 .track-horizontal {
     position: relative;
     display: flex;
@@ -246,7 +358,7 @@ body * {
 .track-horizontal span:nth-child(2) { animation-delay: 0.1s; }
 .track-horizontal span:nth-child(3) { animation-delay: 0.2s; }
 
-/* ─── 3-D TILES ──────────────────────────────────────────────── */
+
 .tile-3d,
 .tile-3d-reverse {
     position: relative;
@@ -314,7 +426,99 @@ body * {
     }
 }
 
-/* ─── SOCIAL LINKS REVEAL ────────────────────────────────────── */
+.profile-slots {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.profile-slot {
+    position: relative;
+    min-width: 0;
+    min-height: 5.25rem;
+}
+
+@media (max-width: 639px) {
+    .profile-slots {
+        gap: 0.75rem;
+    }
+
+    .profile-slot {
+        min-height: 8rem;
+    }
+}
+
+.profile-slot-item {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 650ms ease-in-out, transform 800ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-profile-panel="red"],
+[data-placeholder="left"] {
+    transform: translateX(calc(100% + 1rem));
+}
+
+[data-profile-panel="blue"],
+[data-placeholder="right"] {
+    transform: translateX(calc(-100% - 1rem));
+}
+
+.profile-placeholder {
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px dashed var(--code-border);
+    border-radius: 0.375rem;
+    background: var(--code-bg);
+    color: var(--text-muted);
+    font: 0.75rem "Cascadia Code", Consolas, monospace;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+.profile-unknown-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.72;
+    transition: opacity 450ms ease, transform 700ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.profile-placeholder::before {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.12));
+    content: "";
+}
+
+.profile-placeholder span {
+    position: relative;
+    z-index: 2;
+}
+
+@media (hover: hover) {
+    .profile-placeholder:hover .profile-unknown-image {
+        opacity: 1;
+        transform: scale(1.06);
+    }
+}
+
+#profile-slots[data-mode="red"] [data-profile-panel="red"],
+#profile-slots[data-mode="blue"] [data-profile-panel="blue"],
+#profile-slots[data-mode="red"] [data-placeholder="right"],
+#profile-slots[data-mode="blue"] [data-placeholder="left"] {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(0);
+}
+
 #social-links {
     overflow: hidden;
     max-height: 0;
@@ -350,7 +554,7 @@ body * {
     to   { opacity: 1; transform: translateX(0);     }
 }
 
-/* ─── FANNED GLASS PROJECT CARDS (themed) ────────────── */
+
 .pglass-row {
     position: relative;
     display: flex;
@@ -595,10 +799,7 @@ body * {
 
 
 
-/* ─── PROJECT DIRECTORY CARDS ──────────────────────────────── */
-.projects-page {
-    animation: projectsEnter 0.7s cubic-bezier(0.23, 1, 0.32, 1) both;
-}
+
 
 .projects-scroll {
     padding: 1rem 0 1.5rem;
@@ -663,10 +864,7 @@ body * {
     transform: scale(1.06);
 }
 
-@keyframes projectsEnter {
-    from { opacity: 0; transform: translateY(1.5rem); }
-    to   { opacity: 1; transform: translateY(0); }
-}
+
 
 @media (max-width: 639px) {
     .projects-track {
@@ -679,7 +877,7 @@ body * {
     }
 }
 
-/* ─── SELECTED WORK (hover list + cursor preview) ──────────── */
+
 .showcase {
     position: relative;
     margin-bottom: 3rem;
@@ -717,7 +915,7 @@ body * {
     border-top: 1px solid var(--border-medium);
 }
 
-/* highlight behind the row */
+
 .showcase-row::before {
     content: "";
     position: absolute;
@@ -824,7 +1022,7 @@ body * {
     color: var(--link-hover);
 }
 
-/* floating preview */
+
 .showcase-preview {
     position: absolute;
     top: 0;
@@ -910,17 +1108,17 @@ body * {
     text-align: center;
 }
 
-/* no hover on touch screens → hide the floating preview */
+
 @media (hover: none) {
     .showcase-preview {
         display: none;
     }
 }
 
-/* ─── PROFILE SHOWCASE (BryanEffect ⇄ Silverwolf) ──────────── */
+
 #profile-showcase {
     --accent: var(--link-color);
-    --sw: 4rem; /* width of one switcher button */
+    --sw: 4rem; 
     position: relative;
     margin: 2rem 0;
 }
@@ -938,7 +1136,6 @@ body * {
     z-index: 1;
 }
 
-/* stage: visual + details (mirrors when Silverwolf is active) */
 .profile-stage {
     display: flex;
     flex-direction: column;
@@ -1008,7 +1205,7 @@ body * {
     animation: profileDot 2s ease-in-out infinite;
 }
 
-/* details */
+
 .profile-details {
     display: flex;
     flex: 1;
@@ -1058,7 +1255,7 @@ body * {
     line-height: 1.7;
 }
 
-/* role / focus: teks kecil tanpa kartu */
+
 .profile-facts {
     display: flex;
     flex-wrap: wrap;
@@ -1080,7 +1277,7 @@ body * {
     font: 0.68rem "Cascadia Code", Consolas, monospace;
 }
 
-/* switcher */
+
 .profile-switcher-wrap {
     display: flex;
     justify-content: center;
@@ -1138,7 +1335,7 @@ body * {
 .profile-switch-btn:focus-visible { box-shadow: 0 0 0 2px var(--link-hover); }
 .profile-switch-btn.is-active { color: var(--text-primary); }
 
-/* swap animations (replayed from JS by toggling .profile-animate) */
+
 .profile-animate .profile-item {
     animation: profileItemIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
     animation-delay: calc(var(--i, 0) * 0.09s + 0.1s);
@@ -1170,7 +1367,7 @@ body * {
 @keyframes profileFloat { 0%, 100% { transform: translateY(-6px); } 50% { transform: translateY(6px); } }
 @keyframes profileDot   { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 
-/* desktop: side-by-side, mirrored for Silverwolf */
+
 @media (min-width: 640px) {
     .profile-stage {
         flex-direction: row;
@@ -1202,7 +1399,7 @@ body * {
     }
 }
 
-/* phone: tighter layout */
+
 @media (max-width: 639px) {
     .profile-stage {
         gap: 2rem;
@@ -1218,6 +1415,11 @@ body * {
 }
 
 @media (prefers-reduced-motion: reduce) {
+    #main-content > *,
+    .projects-page > * {
+        animation: none;
+    }
+
     .profile-float,
     .profile-dot {
         animation: none;
@@ -1230,7 +1432,7 @@ body * {
     }
 }
 
-/* ─── PROJECT STRUCTURE TREE ───────────────────────────────── */
+
 .project-structure {
     margin: 2rem 0;
     padding: 1.25rem 0;
@@ -1335,25 +1537,21 @@ body * {
     }
 }
 
-/* ─── BENTO LAYOUT (3 kartu bergantian, desktop lebar) ─────────
-   <1200px : tampil seperti semula (satu kartu, ditumpuk)
-   ≥1200px : kiri: header + folder tree · kanan: profil, lalu stats/footer */
-/* di-scope ke .bento supaya halaman lain (projects.html) tidak ikut berubah */
+
 @media (min-width: 1200px) {
     #main-content.bento {
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
         align-items: start;
-        gap: 0; /* ganti mis. 1rem kalau mau ada jarak antar kartu */
+        gap: 0; 
         width: calc(100% - 3rem);
         max-width: 1280px;
         margin-block: 2rem;
-        padding: 0; /* padding diatur per kartu */
-        /* satu glass panel: background, blur, shadow, radius tetap dari wrapper */
+        padding: 0; 
     }
 
     .bento-card {
-        padding: 2rem; /* tanpa background sendiri, ikut panel utama */
+        padding: 2rem; 
     }
 
     .bento-card > :first-child { margin-top: 0; }
@@ -1365,7 +1563,7 @@ body * {
 
     .bento-profile .profile-stage { gap: 2rem; }
 
-    /* toggle dark / light: pojok kanan atas panel */
+    
     #main-content.bento { position: relative; }
     .bento #theme-toggle {
         position: absolute;
